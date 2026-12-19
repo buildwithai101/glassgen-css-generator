@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05030c;font-family:Inter,sans-serif;color:#fff}
+.glow{position:absolute;border-radius:50%;filter:blur(130px)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 40%,rgba(2,1,8,.88) 100%);z-index:30;pointer-events:none}
+#scene{position:absolute;inset:0;perspective:2200px}
+#phone{position:absolute;left:317px;top:515px;width:445px;height:935px;border-radius:56px;background:#0c0a18;padding:12px;border:2px solid #4b3a8a;transform-style:preserve-3d;box-shadow:0 0 140px rgba(124,58,237,.55),0 0 70px rgba(56,189,248,.35)}
+#notch{position:absolute;left:50%;top:20px;width:110px;height:26px;margin-left:-55px;border-radius:20px;background:#000;z-index:5}
+#screen{position:relative;width:421px;height:911px;overflow:hidden;border-radius:44px;background:#000}
+#frame{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform:scale(1.08);transform-origin:0 0}
+#cur{position:absolute;left:0;top:0;width:390px;height:844px;transform:scale(1.08);transform-origin:0 0;pointer-events:none}
+#touch{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:radial-gradient(rgba(255,255,255,.55),rgba(255,255,255,.18));border:2px solid rgba(255,255,255,.8);box-shadow:0 0 20px rgba(255,255,255,.4)}
+#rip{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;border:3px solid #67e8f9;opacity:0}
+.txt{position:absolute;left:0;width:1080px;text-align:center;z-index:20}#top{top:215px}
+.ln{opacity:0;display:block;font-weight:900;letter-spacing:-.03em;line-height:1.03;text-shadow:0 6px 40px rgba(120,60,255,.7)}
+.tag{font-size:32px;font-weight:800;letter-spacing:.28em;color:#67e8f9;margin-bottom:14px;text-shadow:0 0 30px rgba(34,211,238,.7)}
+.g{background:linear-gradient(90deg,#a78bfa,#60a5fa);-webkit-background-clip:text;color:transparent;text-shadow:none}.r{color:#ff3b4e;text-shadow:0 0 50px rgba(255,59,78,.8)}
+.sm{font-size:44px;font-weight:600;letter-spacing:0;color:#d9d2ff}
+.chip{position:absolute;left:0;width:1080px;text-align:center;top:1480px;z-index:20}
+.chip span{display:inline-block;padding:16px 34px;border-radius:60px;background:rgba(18,10,40,.82);border:2px solid rgba(139,92,246,.7);font-weight:800;font-size:38px;box-shadow:0 0 50px rgba(124,58,237,.5)}
+#follow{position:absolute;left:90px;top:1472px;width:900px;height:132px;border-radius:70px;z-index:25;display:none;align-items:center;padding:0 22px;gap:22px;background:rgba(14,8,34,.9);border:2px solid rgba(167,139,250,.8);box-shadow:0 0 70px rgba(124,58,237,.6)}
+#av{width:88px;height:88px;border-radius:50%;background:conic-gradient(#a78bfa,#38bdf8,#ff3b4e,#a78bfa);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;flex:none}
+#av b{width:78px;height:78px;border-radius:50%;background:#0c0a18;display:flex;align-items:center;justify-content:center}
+#ft{flex:1;text-align:left}#ft b{display:block;font-size:36px;font-weight:900}#ft small{font-size:27px;color:#cbc3ff;font-weight:600}
+#fb{padding:20px 40px;border-radius:50px;background:linear-gradient(90deg,#7c3aed,#2563eb);font-weight:900;font-size:34px;box-shadow:0 0 36px rgba(124,58,237,.8)}
+</style></head><body>
+<div class="glow" id="g1" style="left:-250px;top:150px;width:900px;height:900px;background:#4c1d95"></div>
+<div class="glow" id="g2" style="right:-300px;top:950px;width:900px;height:900px;background:#1d4ed8"></div>
+<div class="glow" id="g3" style="left:300px;top:1400px;width:500px;height:400px;background:#9f1239;opacity:.5"></div>
+<div id="scene"><div id="phone"><div id="notch"></div><div id="screen"><iframe id="frame" src="/project/index.html"></iframe><div id="cur"><div id="rip"></div><div id="touch"></div></div></div></div></div>
+<div class="txt" id="top"></div><div class="chip" id="chip"></div>
+<div id="follow"><div id="av"><b>AI</b></div><div id="ft"><b id="f1"></b><small id="f2"></small></div><div id="fb">Follow</div></div>
+<div id="vig"></div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>1-Math.pow(1-clamp(x),3),sm=x=>{x=clamp(x);return x*x*(3-2*x)};
+const TAG='<span class="tag">AI CODING SERIES · #06</span>';
+const T=[ // [t0,t1,lines]   t0<0 = already visible at frame 0 (seamless loop)
+[-1,2.5,[[TAG,0],['THIS LOOKS LIKE iOS.',88],['<span class="r">IT’S 5 LINES OF CSS.</span>',82]]],
+[2.7,6.0,[['MEET <span class="g">GLASSGEN</span>',104],['<span class="sm">Built with AI · copy-paste CSS</span>',0]]],
+[6.2,14.4,[['TWEAK ANYTHING.',90],['<span class="g">CODE UPDATES LIVE.</span>',80]]],
+[14.6,18.3,[['3 THEMES.',120],['<span class="g">ZERO FIGMA.</span>',120]]],
+[18.6,25.0,[['COPY. PASTE.',120],['<span class="g">DONE.</span>',130]]],
+[25.3,30.1,[['SAVE THIS 🔖',108],['<span class="g">FOLLOW FOR #07</span>',98],['<span class="sm">Tomorrow: can you type faster than AI? ⌨️</span>',0]]],
+];
+const els=T.map(c=>{const d=document.createElement('div');d.style.cssText='position:absolute;left:0;right:0;top:0;padding:0 40px';c[2].forEach(l=>{const s=document.createElement('span');s.className='ln';s.innerHTML=l[0];if(l[1])s.style.fontSize=l[1]+'px';d.appendChild(s)});$('top').appendChild(d);return d});
+const CH=[[3.0,6.0,'🪟 NO FIGMA NEEDED'],[6.4,14.2,'⚡ LIVE CSS OUTPUT'],[18.8,25.0,'📋 ONE-CLICK COPY']];
+// ---------- interaction script (iframe coords 390x844) ----------
+const TX=(v,mn,mx)=>27+(v-mn)/(mx-mn)*336;
+const R={blur:[0,40,440],op:[5,60,491],rad:[0,48,542],bd:[0,80,593]};
+const D=[['blur',.6,2.2,16,40],['op',6.4,8.0,18,42],['op',8.4,9.2,42,28],['rad',9.8,11.2,24,48],['rad',11.5,12.1,48,14],['bd',12.6,13.8,35,80],['bd',14.0,14.5,80,50],
+['blur',18.4,19.4,40,28],['blur',25.7,26.3,28,16],['op',26.6,27.2,28,18],['rad',27.5,28.1,14,24],['bd',28.4,29.0,50,35]];
+const INIT={blur:16,op:18,rad:24,bd:35};
+const TAPS=[[15.0,'sunset',194,376],[16.4,'ocean',318,376],[17.8,'aurora',71,376],[21.0,'copy',195,794]];
+function sval(name,t){let v=INIT[name];for(const d of D){if(d[0]!==name)continue;if(t>=d[2])v=d[4];else if(t>d[1]){v=d[3]+(d[4]-d[3])*sm((t-d[1])/(d[2]-d[1]));break}else break}return Math.round(v)}
+// touch keyframes
+const K=[[0,TX(16,0,40),440]];
+const ev=[];D.forEach(d=>{const[mn,mx,y]=R[d[0]];ev.push([d[1],TX(d[3],mn,mx),y,'a'],[d[2],TX(d[4],mn,mx),y,'b'])});TAPS.forEach(a=>ev.push([a[0],a[2],a[3],'t']));ev.sort((a,b)=>a[0]-b[0]);
+ev.forEach(e=>{const last=K[K.length-1];if(e[3]==='a'||e[3]==='t'){const at=Math.max(last[0]+.05,e[0]-.55);if(at<e[0]&&(e[1]!==last[1]||e[2]!==last[2]))K.push([at,last[1],last[2]]);}
+ if(e[0]>K[K.length-1][0])K.push([e[0],e[1],e[2]]);});
+K.push([29.4,TX(16,0,40),440],[30.2,TX(16,0,40),440]);
+// make approach keys useful: add a mid-path key (touch glides, not teleports)
+function cur(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const u=sm((t-a[0])/Math.max(.001,b[0]-a[0]));return[a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]}
+const done=new Set();let lastPre='aurora';
+function presetAt(t){let p='aurora';for(const a of TAPS)if(a[1]!=='copy'&&t>=a[0])p=a[1];return p}
+function render(t){
+ const w=2*Math.PI/30;
+ $('g1').style.transform=`translate(${Math.sin(t*w*2)*60}px,${Math.cos(t*w*3)*60}px)`;$('g2').style.transform=`translate(${Math.cos(t*w*2)*70}px,${Math.sin(t*w*3)*50}px)`;
+ const ry=Math.sin(t*w)*9,rx=6+Math.cos(t*w*2)*2,sc=1+Math.sin(t*w*.5)*.015;
+ $('phone').style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) scale(${sc})`;
+ // text cues
+ T.forEach((c,i)=>{const d=els[i];const inT=t>=Math.max(0,c[0])-.01&&t<=c[1]+.35;d.style.display=inT?'block':'none';if(!inT)return;
+  const out=sm((t-c[1])/.3);[...d.children].forEach((s,k)=>{const u=c[0]<0?1:ease((t-c[0]-k*.14)/.45);s.style.opacity=u*(1-out);s.style.transform=`translateY(${(1-u)*40-out*20}px) scale(${.94+.06*u})`;s.style.filter=`blur(${(1-u)*10}px)`})});
+ // chips
+ let ch='';CH.forEach(c=>{if(t>=c[0]&&t<=c[1])ch=`<span>${c[2]}</span>`});if($('chip').dataset.v!==ch){$('chip').innerHTML=ch;$('chip').dataset.v=ch}
+ // follow card (mid-reel + CTA)
+ const F=[[14.8,18.3,'Enjoying this? Follow 👆','New AI coding project every day'],[25.6,30.1,'Comment “CODE” 👇','Free source code · link in bio']];
+ let fo=null;F.forEach(f=>{if(t>=f[0]&&t<=f[1]+.3)fo=f});
+ const fe=$('follow');if(fo){fe.style.display='flex';const u=ease((t-fo[0])/.4),o=sm((t-fo[1])/.3);fe.style.opacity=u*(1-o);fe.style.transform=`translateY(${(1-u)*50}px) scale(${.92+.08*u})`;$('f1').textContent=fo[2];$('f2').textContent=fo[3];
+  $('fb').style.transform=`scale(${1+Math.max(0,Math.sin((t-fo[0])*6))*.07})`}else fe.style.display='none';
+ // touch + ripple
+ const[x,y]=cur(t);$('touch').style.left=x+'px';$('touch').style.top=y+'px';
+ const dragging=D.some(d=>t>=d[1]&&t<=d[2]);let rp=0;TAPS.forEach(a=>{if(t>=a[0]-.05&&t<a[0]+.4)rp=(t-a[0]+.05)/.45});
+ $('touch').style.transform=`scale(${dragging||rp?.82:1})`;$('rip').style.left=x+'px';$('rip').style.top=y+'px';$('rip').style.opacity=rp?1-rp:0;$('rip').style.transform=`scale(${1+rp*2.5})`;
+ // drive the real project
+ const G=window.frames[0].GG;for(const k of['blur','op','rad','bd']){const v=sval(k,t);if(G.S[k]!==v)G.set(k,v)}
+ const pr=presetAt(t);if(G.S.preset!==pr)G.setPreset(pr);
+ if(t>=21.0&&!done.has('copy')){done.add('copy');G.copy()}
+ G.tick(1/30);
+}
+function frame(f){render(f/30)}
+window.ready=()=>!!(window.frames[0]&&window.frames[0].GG);
+</script></body></html>

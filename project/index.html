@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlassGen — Glassmorphism CSS Generator</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="app" id="app">
+ <header><div class="logo"><i></i>GLASSGEN</div><span class="ver">CSS GENERATOR</span></header>
+ <section class="stage" id="stage"><div class="orb o1" id="o1"></div><div class="orb o2" id="o2"></div><div class="orb o3" id="o3"></div>
+  <div class="glass" id="glass"><div class="chipdot"></div><h2>Glass Card</h2><p>Live preview · tweak &amp; copy</p><div class="line"></div></div></section>
+ <div class="presets" id="presets"><button data-p="aurora" class="on">Aurora</button><button data-p="sunset">Sunset</button><button data-p="ocean">Ocean</button></div>
+ <div class="sliders">
+  <label>Blur <b id="v-blur">16px</b></label><input type="range" id="blur" min="0" max="40" value="16">
+  <label>Opacity <b id="v-op">18%</b></label><input type="range" id="op" min="5" max="60" value="18">
+  <label>Radius <b id="v-rad">24px</b></label><input type="range" id="rad" min="0" max="48" value="24">
+  <label>Border <b id="v-bd">35%</b></label><input type="range" id="bd" min="0" max="80" value="35">
+ </div>
+ <pre class="code" id="code"></pre>
+ <button class="copy" id="copy">COPY CSS</button><div class="toast" id="toast">✓ CSS copied</div>
+</div>
+<script src="app.js"></script></body></html>
